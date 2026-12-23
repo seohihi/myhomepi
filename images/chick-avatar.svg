@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-label="삐약이 개발자 병아리 캐릭터">
+  <circle cx="80" cy="80" r="76" fill="#fef3c7" />
+  <!-- 몸통/머리 -->
+  <ellipse cx="80" cy="92" rx="46" ry="42" fill="#fbbf24" />
+  <!-- 머리 위 깃털 -->
+  <path d="M76 52 C70 36, 82 32, 82 48 C86 34, 98 38, 86 52 Z" fill="#f59e0b" />
+  <!-- 날개 -->
+  <ellipse cx="36" cy="98" rx="12" ry="18" transform="rotate(-18 36 98)" fill="#f59e0b" />
+  <ellipse cx="124" cy="98" rx="12" ry="18" transform="rotate(18 124 98)" fill="#f59e0b" />
+  <!-- 눈 -->
+  <circle cx="63" cy="84" r="6" fill="#1f2937" />
+  <circle cx="97" cy="84" r="6" fill="#1f2937" />
+  <circle cx="65" cy="82" r="2" fill="#ffffff" />
+  <circle cx="99" cy="82" r="2" fill="#ffffff" />
+  <!-- 볼 터치 -->
+  <ellipse cx="51" cy="94" rx="7" ry="4.5" fill="#fca5a5" opacity="0.7" />
+  <ellipse cx="109" cy="94" rx="7" ry="4.5" fill="#fca5a5" opacity="0.7" />
+  <!-- 부리 -->
+  <polygon points="80,89 71,99 89,99" fill="#ea580c" />
+  <polygon points="80,104 74,99 86,99" fill="#f97316" />
+</svg>

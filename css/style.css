@@ -1,7 +1,9 @@
 /* ===================================================
    1. CSS 변수 설정 (:root & [data-theme="dark"])
+   - 색상, 폰트, 간격, 둥글기, 그림자를 변수로 일괄 관리
    =================================================== */
 :root {
+  /* 색상 */
   --bg-color: #fffdf5;
   --bg-card: #ffffff;
   --text-primary: #2d3748;
@@ -10,12 +12,34 @@
   --primary-hover: #d97706;
   --accent-light: #fef3c7;
   --border-color: #fde68a;
-  --header-bg: rgba(255, 253, 245, 0.92);
-  --shadow: 0 4px 12px rgba(245, 158, 11, 0.08);
-  --transition: all 0.3s ease;
+  --header-bg: rgba(255, 253, 245, 0.72);
+  --header-bg-scrolled: rgba(255, 251, 235, 0.96);
   --error-color: #ef4444;
   --success-bg: #ecfdf5;
   --success-text: #047857;
+
+  /* 폰트 */
+  --font-main: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-size-xs: 0.85rem;
+  --font-size-sm: 0.95rem;
+  --font-size-base: 1rem;
+  --font-size-lg: 1.25rem;
+  --font-size-xl: 2rem;
+
+  /* 간격 */
+  --spacing-xs: 0.5rem;
+  --spacing-sm: 1rem;
+  --spacing-md: 1.5rem;
+  --spacing-lg: 2.5rem;
+  --spacing-xl: 4.5rem;
+
+  /* 기타 디자인 토큰 */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-pill: 999px;
+  --shadow: 0 4px 12px rgba(245, 158, 11, 0.08);
+  --shadow-hover: 0 10px 18px rgba(245, 158, 11, 0.16);
+  --transition: all 0.3s ease;
 }
 
 [data-theme="dark"] {
@@ -27,15 +51,17 @@
   --primary-hover: #f59e0b;
   --accent-light: #3f3926;
   --border-color: #4d442a;
-  --header-bg: rgba(26, 25, 21, 0.92);
+  --header-bg: rgba(26, 25, 21, 0.72);
+  --header-bg-scrolled: rgba(38, 36, 30, 0.96);
   --shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+  --shadow-hover: 0 10px 20px rgba(0, 0, 0, 0.55);
   --error-color: #f87171;
   --success-bg: #064e3b;
   --success-text: #a7f3d0;
 }
 
 /* ===================================================
-   2. 기본 리셋 & 모바일 퍼스트 레이아웃
+   2. 기본 리셋 & 모바일 퍼스트 공통 레이아웃
    =================================================== */
 * {
   margin: 0;
@@ -45,12 +71,13 @@
 
 html {
   scroll-behavior: smooth;
-  font-family: 'Pretendard', sans-serif;
+  font-family: var(--font-main);
 }
 
 body {
   background-color: var(--bg-color);
   color: var(--text-primary);
+  font-size: var(--font-size-base);
   line-height: 1.6;
   transition: background-color 0.3s ease, color 0.3s ease;
 }
@@ -59,17 +86,17 @@ body {
   width: 90%;
   max-width: 1080px;
   margin: 0 auto;
-  padding: 0 1rem;
+  padding: 0 var(--spacing-sm);
 }
 
 .section {
-  padding: 4.5rem 0;
+  padding: var(--spacing-xl) 0;
 }
 
 .section-title {
   text-align: center;
-  font-size: 2rem;
-  margin-bottom: 1rem;
+  font-size: var(--font-size-xl);
+  margin-bottom: var(--spacing-sm);
   position: relative;
 }
 
@@ -79,15 +106,15 @@ body {
   width: 45px;
   height: 4px;
   background-color: var(--primary-color);
-  margin: 0.5rem auto 0;
+  margin: var(--spacing-xs) auto 0;
   border-radius: 4px;
 }
 
 .section-desc {
   text-align: center;
   color: var(--text-secondary);
-  margin-bottom: 2rem;
-  font-size: 0.95rem;
+  margin-bottom: var(--spacing-md);
+  font-size: var(--font-size-sm);
 }
 
 a {
@@ -114,8 +141,9 @@ ul {
   border-bottom: 1px solid transparent;
 }
 
-/* 60px 이상 스크롤 시 추가되는 클래스 */
+/* 60px 이상 스크롤 시 배경색 및 그림자 변경 */
 .header.scrolled {
+  background-color: var(--header-bg-scrolled);
   border-bottom: 1px solid var(--border-color);
   box-shadow: var(--shadow);
 }
@@ -131,7 +159,7 @@ ul {
 }
 
 .nav-logo {
-  font-size: 1.25rem;
+  font-size: var(--font-size-lg);
   font-weight: 700;
   color: var(--primary-color);
 }
@@ -158,13 +186,14 @@ ul {
   color: var(--primary-color);
 }
 
-/* 모바일 전용 메뉴 드롭다운 */
+/* 모바일 기본: 네비게이션 숨김 → .active 클래스로 토글 */
 .nav-menu {
   position: absolute;
   top: 65px;
   left: 0;
   width: 100%;
   background-color: var(--bg-card);
+  border-bottom: 1px solid var(--border-color);
   box-shadow: var(--shadow);
   display: none;
   flex-direction: column;
@@ -206,17 +235,17 @@ ul {
   background-color: var(--accent-light);
   color: var(--primary-hover);
   font-weight: 600;
-  font-size: 0.85rem;
+  font-size: var(--font-size-xs);
   padding: 0.35rem 0.9rem;
-  border-radius: 20px;
+  border-radius: var(--radius-pill);
   margin-bottom: 1.2rem;
   border: 1px solid var(--border-color);
 }
 
 .hero-title {
-  font-size: 2.1rem;
+  font-size: 2.05rem;
   line-height: 1.35;
-  margin-bottom: 1rem;
+  margin-bottom: var(--spacing-sm);
 }
 
 .highlight {
@@ -239,8 +268,10 @@ ul {
 .btn {
   display: inline-block;
   padding: 0.75rem 1.4rem;
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   font-weight: 600;
+  font-family: inherit;
+  font-size: var(--font-size-sm);
   cursor: pointer;
   transition: var(--transition);
   border: none;
@@ -264,6 +295,7 @@ ul {
 
 .btn-secondary:hover {
   background-color: var(--accent-light);
+  transform: translateY(-2px);
 }
 
 /* ===================================================
@@ -273,28 +305,33 @@ ul {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 1.5rem;
+  gap: var(--spacing-md);
   text-align: center;
 }
 
 .about-avatar-box {
-  width: 140px;
-  height: 140px;
+  width: 150px;
+  height: 150px;
+  flex-shrink: 0;
   border-radius: 50%;
   background-color: var(--accent-light);
   border: 3px solid var(--primary-color);
   display: flex;
   align-items: center;
   justify-content: center;
+  overflow: hidden;
   box-shadow: var(--shadow);
 }
 
-.chick-avatar {
-  font-size: 5rem;
+.chick-avatar-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 
 .about-text h3 {
-  font-size: 1.3rem;
+  font-size: var(--font-size-lg);
   margin-bottom: 0.8rem;
   color: var(--primary-color);
 }
@@ -315,8 +352,8 @@ ul {
 
 .skill-category {
   background-color: var(--bg-card);
-  padding: 1.5rem;
-  border-radius: 12px;
+  padding: var(--spacing-md);
+  border-radius: var(--radius-md);
   border: 1px solid var(--border-color);
   box-shadow: var(--shadow);
   transition: var(--transition);
@@ -324,6 +361,7 @@ ul {
 
 .skill-category:hover {
   transform: translateY(-3px);
+  box-shadow: var(--shadow-hover);
 }
 
 .skill-category h3 {
@@ -336,19 +374,52 @@ ul {
   padding: 0.35rem 0;
   color: var(--text-secondary);
   position: relative;
-  padding-left: 1.3rem;
+  padding-left: 1.4rem;
 }
 
 .skill-list li::before {
   content: '🐣';
   position: absolute;
   left: 0;
-  font-size: 0.85rem;
+  font-size: var(--font-size-xs);
 }
 
 /* ===================================================
-   7. Projects 섹션 (CSS Grid minmax/auto-fit)
+   7. Projects 섹션 (언어 필터 + CSS Grid auto-fit/minmax)
    =================================================== */
+.project-filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--spacing-xs);
+  margin-bottom: var(--spacing-md);
+}
+
+.filter-btn {
+  padding: 0.45rem 1rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-card);
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.filter-btn:hover {
+  border-color: var(--primary-color);
+  color: var(--primary-color);
+  transform: translateY(-1px);
+}
+
+.filter-btn.active {
+  background-color: var(--primary-color);
+  border-color: var(--primary-color);
+  color: #ffffff;
+}
+
 .projects-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -358,7 +429,7 @@ ul {
 .project-card {
   background-color: var(--bg-card);
   border: 1px solid var(--border-color);
-  border-radius: 12px;
+  border-radius: var(--radius-md);
   padding: 1.4rem;
   box-shadow: var(--shadow);
   display: flex;
@@ -370,13 +441,14 @@ ul {
 .project-card:hover {
   transform: translateY(-4px);
   border-color: var(--primary-color);
-  box-shadow: 0 10px 18px rgba(245, 158, 11, 0.15);
+  box-shadow: var(--shadow-hover);
 }
 
 .project-title {
   font-size: 1.15rem;
   margin-bottom: 0.4rem;
   color: var(--text-primary);
+  word-break: break-word;
 }
 
 .project-desc {
@@ -390,7 +462,7 @@ ul {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: 0.85rem;
+  font-size: var(--font-size-xs);
   color: var(--text-secondary);
   border-top: 1px solid var(--border-color);
   padding-top: 0.8rem;
@@ -399,15 +471,20 @@ ul {
 .project-link {
   color: var(--primary-color);
   font-weight: 600;
+  transition: var(--transition);
 }
 
-/* 상태별 UI 스타일 (인라인 style 제거 후 CSS 클래스로 분리) */
+.project-link:hover {
+  color: var(--primary-hover);
+}
+
+/* API 상태별 UI (로딩 / 에러 / 빈 상태) */
 .loading-state,
 .error-state,
 .empty-state {
   grid-column: 1 / -1;
   text-align: center;
-  padding: 3rem 1rem;
+  padding: 3rem var(--spacing-sm);
   color: var(--text-secondary);
 }
 
@@ -430,18 +507,21 @@ ul {
 }
 
 .retry-btn {
-  margin-top: 1rem;
-  padding: 0.5rem 1.2rem;
+  margin-top: var(--spacing-sm);
+  padding: 0.55rem 1.25rem;
   background-color: var(--primary-color);
   color: #ffffff;
   border: none;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   cursor: pointer;
+  font-family: inherit;
   font-weight: 600;
+  transition: var(--transition);
 }
 
 .retry-btn:hover {
   background-color: var(--primary-hover);
+  transform: translateY(-2px);
 }
 
 /* ===================================================
@@ -452,7 +532,7 @@ ul {
   margin: 0 auto;
   background-color: var(--bg-card);
   padding: 1.8rem;
-  border-radius: 12px;
+  border-radius: var(--radius-md);
   border: 1px solid var(--border-color);
   box-shadow: var(--shadow);
 }
@@ -465,7 +545,7 @@ ul {
   display: block;
   font-weight: 600;
   margin-bottom: 0.4rem;
-  font-size: 0.95rem;
+  font-size: var(--font-size-sm);
 }
 
 .form-group input,
@@ -473,11 +553,11 @@ ul {
   width: 100%;
   padding: 0.75rem;
   border: 1px solid var(--border-color);
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   background-color: var(--bg-color);
   color: var(--text-primary);
   font-family: inherit;
-  font-size: 0.95rem;
+  font-size: var(--font-size-sm);
   transition: var(--transition);
 }
 
@@ -485,6 +565,11 @@ ul {
 .form-group textarea:focus {
   outline: none;
   border-color: var(--primary-color);
+}
+
+.form-group input.input-error,
+.form-group textarea.input-error {
+  border-color: var(--error-color);
 }
 
 .error-message {
@@ -500,11 +585,11 @@ ul {
 }
 
 .form-success {
-  margin-top: 1rem;
+  margin-top: var(--spacing-sm);
   padding: 0.75rem;
   background-color: var(--success-bg);
   color: var(--success-text);
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   text-align: center;
   font-weight: 600;
 }
@@ -514,7 +599,7 @@ ul {
 }
 
 /* ===================================================
-   9. Footer & 스크롤 애니메이션/버튼
+   9. Footer & 스크롤 애니메이션/탑 버튼
    =================================================== */
 .footer {
   border-top: 1px solid var(--border-color);
@@ -525,8 +610,16 @@ ul {
 }
 
 .social-links {
-  margin-top: 0.5rem;
-  font-size: 1.2rem;
+  margin-top: var(--spacing-xs);
+  font-size: 1.3rem;
+}
+
+.social-links a {
+  transition: var(--transition);
+}
+
+.social-links a:hover {
+  color: var(--primary-color);
 }
 
 .scroll-top-btn {
@@ -547,6 +640,11 @@ ul {
   z-index: 999;
 }
 
+.scroll-top-btn:hover {
+  background-color: var(--primary-hover);
+  transform: translateY(-2px);
+}
+
 .scroll-top-btn.show {
   opacity: 1;
   visibility: visible;
@@ -565,7 +663,7 @@ ul {
 }
 
 /* ===================================================
-   10. 미디어 쿼리 (태블릿 768px, 데스크톱 1024px)
+   10. 미디어 쿼리 (모바일 퍼스트: 768px 태블릿, 1024px 데스크톱)
    =================================================== */
 @media (min-width: 768px) {
   .hamburger-btn {
@@ -577,6 +675,7 @@ ul {
     display: block;
     width: auto;
     background: transparent;
+    border-bottom: none;
     box-shadow: none;
     padding: 0;
   }
@@ -593,7 +692,7 @@ ul {
   .about-grid {
     flex-direction: row;
     text-align: left;
-    gap: 2.5rem;
+    gap: var(--spacing-lg);
   }
 
   .skills-grid {
